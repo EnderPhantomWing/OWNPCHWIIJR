@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硬件规格数据库 · CPU / GPU / SoC</title>
+<meta name="description" content="CPU、GPU、SoC 规格速查：覆盖历代桌面、移动与服务器处理器，支持搜索、筛选、排序与详细规格查看。数据来源 iJR Software。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230f766e'/%3E%3Crect x='17' y='17' width='30' height='30' rx='5' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Crect x='25' y='25' width='14' height='14' rx='2' fill='%23fff'/%3E%3Cpath d='M25 9v8M39 9v8M25 47v8M39 47v8M9 25h8M9 39h8M47 25h8M47 39h8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('hwdb-theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  })();
+</script>
+</head>
+<body data-type="cpu">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="14" height="14" rx="2.5"></rect>
+          <rect x="13.5" y="13.5" width="5" height="5" rx="1" fill="currentColor" stroke="none"></rect>
+          <path d="M12 4.5v4.5M20 4.5v4.5M12 23v4.5M20 23v4.5M4.5 12H9M4.5 20H9M23 12h4.5M23 20h4.5"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 data-i18n="brandTitle">硬件规格数据库</h1>
+        <p data-i18n="brandSub">CPU · GPU · SoC 规格检索</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="updated-pill" id="updated-pill">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="updated-label" data-i18n="lastUpdate">最后更新</span>
+        <time id="updated-at">…</time>
+      </div>
+      <select id="lang-select" class="lang-select" title="切换语言" aria-label="切换语言" data-i18n-title="langToggle" data-i18n-aria="langToggle">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+      <button type="button" class="icon-btn" id="theme-toggle" title="切换主题" aria-label="切换浅色 / 深色主题">
+        <svg class="ico-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="intro-copy">
+      <h2 data-i18n="introTitle">历代处理器规格，一处查清</h2>
+      <p data-i18n="introDesc">覆盖桌面、移动与服务器处理器、显卡及移动 SoC。按厂家、系列、代与型号逐级筛选，支持关键字检索，点击任意一行查看完整规格。</p>
+    </div>
+    <div class="intro-meta" id="intro-meta" aria-label="Database versions"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Database categories">
+    <button type="button" class="tab is-active" role="tab" aria-selected="true" data-type="cpu">
+      <span class="tab-ico ico-cpu" aria-hidden="true"></span>
+      <span class="tab-body"><span class="tab-name">CPU</span><span class="tab-desc" data-i18n="tabDescCpu">处理器</span></span>
+      <span class="tab-count" id="count-cpu">…</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-type="gpu">
+      <span class="tab-ico ico-gpu" aria-hidden="true"></span>
+      <span class="tab-body"><span class="tab-name">GPU</span><span class="tab-desc" data-i18n="tabDescGpu">显卡</span></span>
+      <span class="tab-count" id="count-gpu">…</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-type="soc">
+      <span class="tab-ico ico-soc" aria-hidden="true"></span>
+      <span class="tab-body"><span class="tab-name">SoC</span><span class="tab-desc" data-i18n="tabDescSoc">移动芯片</span></span>
+      <span class="tab-count" id="count-soc">…</span>
+    </button>
+  </nav>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section class="panel" id="panel">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        <input id="search" type="search" placeholder="搜索型号、代号、插槽、指令集…" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchAria" autocomplete="off" spellcheck="false" aria-label="搜索规格">
+        <kbd>/</kbd>
+      </label>
+      <div class="filters">
+        <label class="select-wrap">
+          <span class="select-label" data-i18n="filterVendor">厂家</span>
+          <select id="filter-vendor"></select>
+        </label>
+        <label class="select-wrap" id="seg-wrap">
+          <span class="select-label" data-i18n="filterSegment">类型</span>
+          <select id="filter-segment"></select>
+        </label>
+        <label class="select-wrap">
+          <span class="select-label" data-i18n="filterSeries">系列</span>
+          <select id="filter-family"></select>
+        </label>
+        <label class="select-wrap" id="gen-wrap">
+          <span class="select-label" data-i18n="filterGen">代</span>
+          <select id="filter-gen"></select>
+        </label>
+        <label class="select-wrap">
+          <span class="select-label" data-i18n="filterStatus">发布状态</span>
+          <select id="filter-status"></select>
+        </label>
+        <button type="button" class="btn-ghost" id="reset-btn" data-i18n="reset">重置</button>
+      </div>
+    </div>
+
+    <div class="table-meta">
+      <div class="result-count" id="result-count"></div>
+      <div class="meta-right">
+        <label class="page-size" id="page-size-wrap"><span data-i18n="perPage">每页</span>
+          <select id="page-size" aria-label="Rows per page">
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+          </select><span data-i18n="perPageUnit">条</span>
+        </label>
+        <div class="view-toggle" id="view-toggle" role="group" aria-label="View mode">
+          <button type="button" class="view-btn is-active" data-view="list" aria-pressed="true" title="列表模式">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none"></circle><circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+            <span data-i18n="viewList">列表</span>
+          </button>
+          <button type="button" class="view-btn" data-view="table" aria-pressed="false" title="表格模式">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"></rect><path d="M3 9.5h18M3 14.5h18M9 4.5v15"></path></svg>
+            <span data-i18n="viewTable">表格</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-view" id="list-view">
+      <div class="vendor-tabs" id="vendor-tabs" role="tablist" aria-label="Vendors"></div>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+      <div class="browse-wrap" id="browse-list"></div>
+      <div class="pager" id="list-pager"></div>
+    </div>
+
+    <div id="table-view" hidden>
+      <div class="table-wrap" id="table-wrap">
+        <table id="spec-table">
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>
+          <div class="empty-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6M8.5 11h5"></path></svg>
+          </div>
+          <p class="empty-title" data-i18n="emptyTitle">没有匹配的型号</p>
+          <p class="empty-sub" data-i18n="emptySub">换个关键字，或点击「重置」清除筛选条件。</p>
+          <button type="button" class="btn-primary" id="empty-reset" data-i18n="emptyBtn">重置筛选</button>
+        </div>
+      </div>
+
+      <div class="pager" id="pager"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><span data-i18n="footerSource">数据来源：</span><a href="https://www.ijrsoftware.com/" target="_blank" rel="noopener noreferrer">iJR Software</a><span data-i18n="footerRest">（CPU-L / GPU-L / SoC-L），仅供技术检索与学习参考。</span></p>
+    <p class="footer-meta" id="footer-meta"></p>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-head-top">
+      <span class="drawer-type" id="drawer-type">CPU</span>
+      <div class="drawer-head-actions">
+        <button type="button" class="btn-compare" id="drawer-compare">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="1.5"></rect><rect x="14" y="5" width="7" height="14" rx="1.5"></rect><path d="M10 9h4M10 15h4"></path></svg>
+          <span id="drawer-compare-text">加入对比</span>
+        </button>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="关闭详情" title="关闭 (Esc)" data-i18n-aria="closeDetails" data-i18n-title="closeTitle">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <h2 id="drawer-title"></h2>
+    <div class="drawer-chips" id="drawer-chips"></div>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<div class="compare-tray" id="compare-tray" hidden>
+  <div class="compare-tray-inner">
+    <div class="tray-title"><span data-i18n="compareTitle">规格对比</span><span class="tray-count" id="tray-count">0</span></div>
+    <div class="tray-items" id="tray-items"></div>
+    <span class="tray-hint" id="tray-hint"></span>
+    <div class="tray-actions">
+      <button type="button" class="btn-ghost btn-sm" id="tray-clear" data-i18n="compareClear">清空</button>
+      <button type="button" class="btn-primary btn-sm" id="tray-open" data-i18n="compareOpen">开始对比</button>
+    </div>
+  </div>
+</div>
+
+<div class="compare-overlay" id="compare-overlay" hidden>
+  <div class="compare-dialog" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <div class="compare-head">
+      <div class="compare-head-left">
+        <h2 id="compare-title" data-i18n="compareTitle">规格对比</h2>
+        <span class="compare-sub" id="compare-sub"></span>
+      </div>
+      <div class="compare-head-actions">
+        <label class="diff-toggle"><input type="checkbox" id="compare-diff-only"><span data-i18n="compareDiffOnly">仅显示差异</span></label>
+        <button type="button" class="btn-ghost btn-sm" id="compare-clear-modal" data-i18n="compareClear">清空</button>
+        <button type="button" class="icon-btn" id="compare-close" aria-label="关闭对比" title="关闭对比" data-i18n-aria="compareClose" data-i18n-title="compareClose">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="compare-body" id="compare-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="loader" id="loader" hidden>
+  <div class="loader-card" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loader-text" id="loader-text">正在加载数据库…</div>
+  </div>
+</div>
+
+<!-- 多语言：资源文件（仅文案）+ 引擎，最后加载站点逻辑 -->
+<script src="assets/i18n/zh.js"></script>
+<script src="assets/i18n/en.js"></script>
+<script src="assets/i18n/index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

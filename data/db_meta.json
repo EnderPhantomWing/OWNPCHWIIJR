@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-26T07:39:40Z",
+  "checked_at": "2026-12-26T08:29:47Z",
+  "sources": {
+    "cpus": {
+      "label": "CPU-L",
+      "manifest": "https://www.ijrsoftware.com/json/db_cpus.json",
+      "release": 202612163,
+      "version": 14,
+      "size": 541,
+      "url": "https://www.ijrsoftware.com/db/cpus",
+      "file": "cpus_db.json",
+      "path": "data/cpus_db.json",
+      "bytes": 12418419,
+      "updated_at": "2026-12-26T07:39:29Z"
+    },
+    "gpus": {
+      "label": "GPU-L",
+      "manifest": "https://www.ijrsoftware.com/json/db_gpus.json",
+      "release": 202612101,
+      "version": 6,
+      "size": 258,
+      "url": "https://www.ijrsoftware.com/db/gpus",
+      "file": "gpus_db.json",
+      "path": "data/gpus_db.json",
+      "bytes": 3948355,
+      "updated_at": "2026-12-26T07:39:36Z"
+    },
+    "socs": {
+      "label": "SoC-L",
+      "manifest": "https://www.ijrsoftware.com/json/db_socs.json",
+      "release": 202612222,
+      "version": 10,
+      "size": 105,
+      "url": "https://www.ijrsoftware.com/db/socs",
+      "file": "socs_db.json",
+      "path": "data/socs_db.json",
+      "bytes": 1649153,
+      "updated_at": "2026-12-26T07:39:40Z"
+    }
+  }
+}
